@@ -15,10 +15,40 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json"
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run build"
   },
-  "dependencies": { "@scripts-pulse/core": "0.1.0", "@scripts-pulse/vanilla": "0.1.0" },
-  "peerDependencies": { "vue": ">=3.3" }
+  "dependencies": {
+    "@scripts-pulse/core": "0.1.0",
+    "@scripts-pulse/vanilla": "0.1.0"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3"
+  },
+  "homepage": "https://github.com/vagrand/scripts-pulse-frontend#readme",
+  "bugs": {
+    "url": "https://github.com/vagrand/scripts-pulse-frontend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vagrand/scripts-pulse-frontend.git",
+    "directory": "packages/vue"
+  },
+  "author": "vagrand",
+  "keywords": [
+    "progress",
+    "process-monitoring",
+    "websocket",
+    "scripts-pulse",
+    "vue"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

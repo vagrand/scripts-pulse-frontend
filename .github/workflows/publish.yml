@@ -1,0 +1,30 @@
+name: Publish
+# Publishes the four packages to npm when a tag like v0.1.0 is pushed.
+# Needs the repository secret NPM_TOKEN (npm token with read/write access to @scripts-pulse).
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  id-token: write   # npm provenance
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # Order matters: react, vue and vanilla depend on core (and vanilla).
+      - run: |
+          for pkg in core vanilla react vue; do
+            npm publish -w packages/$pkg --access public --provenance
+          done
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

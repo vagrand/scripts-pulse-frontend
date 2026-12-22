@@ -1,7 +1,7 @@
 {
   "name": "@scripts-pulse/core",
   "version": "0.1.0",
-  "description": "Framework-agnostic client, live socket, stores and controller for Scripts Pulse",
+  "description": "Framework-agnostic client, live websocket, stores and page controller for Scripts Pulse",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -15,8 +15,32 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json"
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run build"
+  },
+  "homepage": "https://github.com/vagrand/scripts-pulse-frontend#readme",
+  "bugs": {
+    "url": "https://github.com/vagrand/scripts-pulse-frontend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vagrand/scripts-pulse-frontend.git",
+    "directory": "packages/core"
+  },
+  "author": "vagrand",
+  "keywords": [
+    "progress",
+    "process-monitoring",
+    "websocket",
+    "scripts-pulse"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }
