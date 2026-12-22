@@ -116,7 +116,7 @@ describe('page controller', () => {
     c.setTab('history');
     c.addHistoryLabel({ name: 'team', value: 'a' });
     await tick();
-    const last = listProcesses.mock.calls.at(-1)![0] as any;
+    const last = listProcesses.mock.calls[listProcesses.mock.calls.length - 1][0] as any;
     expect(last.labels).toEqual([{ name: 'company', value: '1' }, { name: 'team', value: 'a' }]);
     expect(last.status).toBe('finished');
     expect(c.getState().history.rows).toHaveLength(1);
