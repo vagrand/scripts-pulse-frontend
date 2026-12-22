@@ -1,5 +1,7 @@
 # Scripts Pulse – front-end components
 
+Website, documentation and live demo: [scriptpulse.net](https://scriptpulse.net)
+
 Drop-in components for the [Scripts Pulse](https://github.com/vagrand/scripts-pulse) (Progress Watcher) service. One repository, one UI, three ways to use it:
 
 | Package | For | What you get |
@@ -128,3 +130,7 @@ packages/vanilla   web components, styles, <script> bundle
 packages/react     wrappers and hooks
 packages/vue       wrappers and composables
 ```
+
+## License
+
+[MIT](LICENSE)
