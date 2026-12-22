@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react",
+    "baseUrl": ".",
+    "paths": {
+      "@scripts-pulse/core": ["packages/core/src/index.ts"],
+      "@scripts-pulse/vanilla": ["packages/vanilla/src/index.ts"]
+    }
+  },
+  "include": ["packages/*/src", "packages/*/test"]
+}

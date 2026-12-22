@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Scripts Pulse – plain JS example</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; }
+      /* Restyle from outside: every colour is a CSS variable. */
+      pulse-processes-page.violet { --pulse-color-accent: #7c3aed; --pulse-color-progress: #7c3aed; --pulse-radius: 2px; }
+    </style>
+  </head>
+  <body>
+    <h1>Scripts Pulse</h1>
+    <p>
+      Run the service, create a read token, then open this page as
+      <code>?url=http://127.0.0.1:8090&amp;token=READ_TOKEN&amp;process=PROCESS_ID</code>.
+      Build first: <code>npm run build</code>.
+    </p>
+
+    <h2>One process</h2>
+    <pulse-process-progress id="one" show-children="true"></pulse-process-progress>
+
+    <h2>Full page</h2>
+    <pulse-processes-page id="page" class="violet"></pulse-processes-page>
+
+    <script src="../../packages/vanilla/dist/scripts-pulse.global.js"></script>
+    <script>
+      const q = new URLSearchParams(location.search);
+      // Shared settings for every element on the page.
+      ScriptsPulse.configurePulse({
+        baseUrl: q.get('url') || 'http://127.0.0.1:8090',
+        getToken: q.get('token') || '',
+        theme: 'auto',
+        locale: 'en',
+      });
+      document.getElementById('one').setAttribute('process-id', q.get('process') || '');
+      // Per-element settings go through the `config` property.
+      document.getElementById('page').config = { title: 'All processes', historyLimit: 50 };
+    </script>
+  </body>
+</html>
