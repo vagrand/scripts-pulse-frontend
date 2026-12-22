@@ -108,7 +108,7 @@ describe('stores', () => {
 
 describe('page controller', () => {
   it('loads history with filters and scope when the tab opens', async () => {
-    const listProcesses = vi.fn(async () => ({
+    const listProcesses = vi.fn(async (_query?: unknown) => ({
       processes: [proc('h', { status: 'done', labels: [{ name: 'company', value: '1' }] })],
       pagination: { page: 1, limit: 100, total: 1, totalPages: 1 },
     }));
